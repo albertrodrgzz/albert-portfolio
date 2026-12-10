@@ -1,6 +1,7 @@
 "use client";
 
-import { ArrowUpRight, ExternalLink, Sparkles } from "lucide-react";
+import Image from "next/image";
+import { ArrowUpRight, Building2, ExternalLink, Sparkles } from "lucide-react";
 import { motion, type Variants } from "framer-motion";
 import { GithubIcon } from "@/components/icons/SocialIcons";
 import ProjectDemoCredentials from "@/components/projects/ProjectDemoCredentials";
@@ -86,6 +87,19 @@ export default function ProjectCard({ project, variants }: ProjectCardProps) {
           </p>
         </div>
 
+        {/* Captura Principal del Proyecto */}
+        {project.image && (
+          <div className="relative aspect-video w-full overflow-hidden rounded-xl border border-neutral-800/80 bg-neutral-900/50">
+            <Image
+              src={project.image}
+              alt={project.imageAlt ?? project.title}
+              fill
+              sizes="(max-width: 768px) 100vw, (max-width: 1200px) 90vw, 960px"
+              className="object-cover transition-transform duration-500 group-hover:scale-[1.02]"
+            />
+          </div>
+        )}
+
         {/* Métricas Visuales de Ingeniería */}
         <ProjectMetrics metrics={project.metrics} />
 
@@ -141,41 +155,50 @@ export default function ProjectCard({ project, variants }: ProjectCardProps) {
           ))}
         </div>
 
-        {/* Credenciales Rápidas para Evaluación del Panel */}
-        {project.demoCredentials && (
+        {/* Credenciales Rápidas para Evaluación del Panel (solo si existe demo activa) */}
+        {project.demoUrl && project.demoCredentials && (
           <ProjectDemoCredentials credentials={project.demoCredentials} />
         )}
 
         {/* Botones de Acción */}
-        <div className="flex flex-wrap items-center gap-3 pt-2">
-          {project.demoUrl && (
-            <a
-              href={project.demoUrl}
-              target={project.demoUrl.startsWith("#") ? undefined : "_blank"}
-              rel={
-                project.demoUrl.startsWith("#")
-                  ? undefined
-                  : "noopener noreferrer"
-              }
-              className="group inline-flex items-center gap-2 rounded-xl border border-emerald-500/50 bg-emerald-500/15 px-5 py-3 font-mono text-sm font-semibold text-emerald-400 transition-all duration-300 hover:bg-emerald-500/25 hover:shadow-[0_0_24px_rgba(16,185,129,0.25)]"
-            >
-              <ExternalLink className="h-4 w-4 transition-transform group-hover:scale-110" />
-              <span>{project.demoLabel ?? "Probar Demo en Vivo"}</span>
-              <ArrowUpRight className="h-4 w-4" />
-            </a>
-          )}
+        <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
+          <div className="flex flex-wrap items-center gap-3">
+            {project.demoUrl && (
+              <a
+                href={project.demoUrl}
+                target={project.demoUrl.startsWith("#") ? undefined : "_blank"}
+                rel={
+                  project.demoUrl.startsWith("#")
+                    ? undefined
+                    : "noopener noreferrer"
+                }
+                className="group inline-flex items-center gap-2 rounded-xl border border-emerald-500/50 bg-emerald-500/15 px-5 py-3 font-mono text-sm font-semibold text-emerald-400 transition-all duration-300 hover:bg-emerald-500/25 hover:shadow-[0_0_24px_rgba(16,185,129,0.25)]"
+              >
+                <ExternalLink className="h-4 w-4 transition-transform group-hover:scale-110" />
+                <span>{project.demoLabel ?? "Probar Demo en Vivo"}</span>
+                <ArrowUpRight className="h-4 w-4" />
+              </a>
+            )}
 
-          {project.repoUrl && (
-            <a
-              href={project.repoUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group inline-flex items-center gap-2 rounded-xl border border-neutral-800 bg-neutral-900/80 px-5 py-3 font-mono text-sm font-semibold text-neutral-200 transition-all duration-300 hover:border-emerald-500/40 hover:bg-neutral-800 hover:text-emerald-300"
-            >
-              <GithubIcon className="h-4 w-4 text-neutral-300 transition-transform group-hover:scale-110 group-hover:text-emerald-400" />
-              <span>{project.repoLabel ?? "Ver Código en GitHub"}</span>
-              <ArrowUpRight className="h-4 w-4" />
-            </a>
+            {project.repoUrl && (
+              <a
+                href={project.repoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group inline-flex items-center gap-2 rounded-xl border border-neutral-800 bg-neutral-900/80 px-5 py-3 font-mono text-sm font-semibold text-neutral-200 transition-all duration-300 hover:border-emerald-500/40 hover:bg-neutral-800 hover:text-emerald-300"
+              >
+                <GithubIcon className="h-4 w-4 text-neutral-300 transition-transform group-hover:scale-110 group-hover:text-emerald-400" />
+                <span>{project.repoLabel ?? "Ver Código en GitHub"}</span>
+                <ArrowUpRight className="h-4 w-4" />
+              </a>
+            )}
+          </div>
+
+          {!project.demoUrl && project.institutionalLabel && (
+            <span className="inline-flex items-center gap-2 rounded-lg border border-neutral-800 bg-neutral-900/60 px-3 py-2 font-mono text-xs text-neutral-400">
+              <Building2 className="h-3.5 w-3.5 text-emerald-400" />
+              <span>{project.institutionalLabel}</span>
+            </span>
           )}
         </div>
       </div>

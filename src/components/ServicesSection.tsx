@@ -10,8 +10,8 @@ export default function ServicesSection() {
       <div className="mx-auto max-w-5xl">
         <SectionHeading
           index="05"
-          command="cat ./servicios.json"
-          title="Servicios"
+          command="cat ./especialidades.json"
+          title="Áreas de Aporte / Especialidades"
         />
 
         <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-3">

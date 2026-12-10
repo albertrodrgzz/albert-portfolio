@@ -1,23 +1,23 @@
-import { Database, LayoutPanelLeft, Workflow } from "lucide-react";
+import { Database, LayoutPanelLeft, ServerCog } from "lucide-react";
 import type { ServiceItem } from "@/types/portfolio";
 
 export const servicesData: ServiceItem[] = [
   {
-    title: "Arquitectura Frontend",
+    title: "Desarrollo Web Full-Stack",
     description:
-      "Interfaces modulares y escalables con Next.js, TypeScript y Tailwind, pensadas para rendimiento y mantenibilidad a largo plazo.",
+      "Aporte inmediato en equipos de ingeniería construyendo interfaces modulares con Next.js y TypeScript, junto con backends MVC mantenibles en PHP 8 / Laravel.",
     icon: LayoutPanelLeft,
   },
   {
-    title: "Bases de Datos",
+    title: "Arquitectura de Datos & APIs",
     description:
-      "Diseño de esquemas relacionales, optimización de consultas e integridad de datos para sistemas que no pueden fallar.",
+      "Modelado entidad-relación, normalización, consultas optimizadas en MySQL/PostgreSQL y diseño de APIs REST confiables para sistemas críticos de negocio.",
     icon: Database,
   },
   {
-    title: "Automatización",
+    title: "Infraestructura IT & Automatización",
     description:
-      "Scripts, pipelines y jobs programados que eliminan tareas manuales repetitivas y reducen el margen de error humano.",
-    icon: Workflow,
+      "Administración autónoma de redes LAN, entornos Windows/Linux, contenerización con Docker y automatización de flujos operativos para reducir carga manual.",
+    icon: ServerCog,
   },
 ];

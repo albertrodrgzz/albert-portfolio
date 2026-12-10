@@ -96,6 +96,9 @@ export interface ProjectCaseStudy {
   demoLabel?: string;
   repoUrl?: string;
   repoLabel?: string;
+  image?: string;
+  imageAlt?: string;
+  institutionalLabel?: string;
 }
 
 export interface ExperienceItem {

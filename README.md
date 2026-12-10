@@ -1,54 +1,112 @@
-# 💻 Albert Rodríguez | Full-Stack Developer Portfolio
+# Albert Rodríguez | Portafolio Profesional
 
-![Next.js](https://img.shields.io/badge/Next.js-14+-black?style=for-the-badge&logo=next.js)
-![TypeScript](https://img.shields.io/badge/TypeScript-007ACC?style=for-the-badge&logo=typescript&logoColor=white)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)
-![Framer Motion](https://img.shields.io/badge/Framer_Motion-black?style=for-the-badge&logo=framer&logoColor=white)
-![Vercel](https://img.shields.io/badge/Deployed_on-Vercel-black?style=for-the-badge&logo=vercel)
+![Next.js](https://img.shields.io/badge/Next.js-16_App_Router-black?style=for-the-badge&logo=next.js)
+![TypeScript](https://img.shields.io/badge/TypeScript-Strict-007ACC?style=for-the-badge&logo=typescript&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-v4-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)
+![CI](https://img.shields.io/badge/GitHub_Actions-CI-2088FF?style=for-the-badge&logo=github-actions&logoColor=white)
 
-> Portafolio web interactivo de alto rendimiento, diseñado con una estética de terminal avanzada e interfaces tipo "Glassmorphism". Construido para demostrar dominio en el desarrollo frontend moderno y arquitectura escalable.
-
-🔗 **[Visitar Portafolio en Vivo](https://albert-portfolio-chi.vercel.app)**
----
-
-## ⚡ Características Principales
-
-Este proyecto no es una plantilla; ha sido desarrollado desde cero aplicando principios de ingeniería de software y diseño atómico:
-
-- **Arquitectura Moderna:** Uso intensivo de Next.js App Router y Server/Client Components.
-- **Rendimiento Nivel Producción:** Puntuaciones perfectas en Core Web Vitals, carga diferida de imágenes (`next/image`) y renderizado optimizado para dispositivos móviles.
-- **Micro-interacciones Premium:** 
-  - Efectos magnéticos en botones (`Framer Motion`).
-  - Lógica de escritura a máquina aislada mediante *Custom Hooks* (`useTypingEffect`).
-  - Filtros dinámicos e iluminación reactiva al cursor.
-- **Estética Global:** Capa de "Scanlines" y rudio digital (Noise) simulando monitores CRT de alta ingeniería, combinada con degradados esmeralda modernos.
-- **100% Responsivo:** Adaptación fluida desde pantallas ultra-anchas hasta dispositivos móviles, desactivando efectos de cálculo pesado en pantallas pequeñas para garantizar 60 FPS.
+Portafolio profesional de **Albert Rodríguez** — Desarrollador Web Full-Stack & Especialista en Infraestructura IT. Construido con arquitectura modular, separación estricta entre datos, tipado y UI, y validación continua mediante GitHub Actions.
 
 ---
 
-## 🛠️ Stack Tecnológico
+## Stack Tecnológico
 
-**Core:**
-- **Framework:** [Next.js](https://nextjs.org/) (React)
-- **Lenguaje:** [TypeScript](https://www.typescriptlang.org/)
-- **Estilos:** [Tailwind CSS](https://tailwindcss.com/)
-- **Animaciones:** [Framer Motion](https://www.framer.com/motion/)
-
-**Infraestructura & DevOps:**
-- **Control de Versiones:** Git & GitHub
-- **Despliegue:** Vercel (CI/CD Automático)
-- **Code Quality:** ESLint, Prettier
+- **Framework:** Next.js 16 (App Router, Server & Client Components, Turbopack)
+- **Lenguaje:** TypeScript (`strict: true`)
+- **UI & Estilos:** React 19, Tailwind CSS v4, Framer Motion, Lucide React
+- **Calidad & CI:** ESLint (`eslint-config-next`), TypeScript Compiler (`tsc --noEmit`), GitHub Actions
 
 ---
 
-## 📂 Estructura del Proyecto
+## Arquitectura Modular
 
-El código sigue el patrón de "Separación de Responsabilidades", manteniendo la lógica lejos de la interfaz de usuario:
+El proyecto separa de forma estricta los contratos de tipos, la capa de datos y los componentes de presentación:
 
 ```text
-src/
-├── app/                  # Enrutamiento de Next.js (App Router) y Layout Global
-├── components/           # Componentes UI reutilizables (Botones, Tarjetas, Secciones)
-│   └── layout/           # Componentes estructurales (Navbar, Footer)
-└── hooks/                # Lógica abstraída (e.g. useTypingEffect)
-public/                   # Activos estáticos optimizados
+.
+├── .github/workflows/
+│   └── ci.yml                       # Pipeline CI en Node 20 (typecheck, lint, build)
+├── public/
+│   ├── albert-rodriguez-fullstack.webp
+│   ├── cv_albert_rodriguez.pdf      # CV descargable desde Navbar y Hero
+│   └── projects/                    # Capturas de proyectos (*.webp)
+└── src/
+    ├── app/                         # App Router, layout global y estilos
+    ├── types/
+    │   └── portfolio.ts             # Interfaces estrictas (Profile, SkillCategory, ProjectCaseStudy, etc.)
+    ├── data/                        # Capa de datos tipada (sin lógica de UI)
+    │   ├── profile.ts
+    │   ├── experience.ts
+    │   ├── skills.ts
+    │   ├── projects.ts
+    │   ├── services.ts
+    │   └── contact.ts
+    ├── hooks/
+    │   └── useTypingEffect.ts
+    └── components/
+        ├── layout/
+        │   └── Navbar.tsx
+        ├── projects/                # Subcomponentes reutilizables de casos de estudio
+        │   ├── ProjectCard.tsx
+        │   ├── ProjectMetrics.tsx
+        │   ├── ProjectPipeline.tsx
+        │   └── ProjectDemoCredentials.tsx
+        ├── HeroSection.tsx
+        ├── AboutSection.tsx
+        ├── ExperienceSection.tsx
+        ├── SkillsSection.tsx
+        ├── ProjectsSection.tsx
+        ├── ServicesSection.tsx
+        └── ContactSection.tsx
+```
+
+---
+
+## Pipeline de CI/CD
+
+El repositorio incluye un workflow en [`.github/workflows/ci.yml`](.github/workflows/ci.yml) que se ejecuta automáticamente en cada `push` y `pull_request` hacia `main` sobre **Node.js 20**:
+
+1. `npm ci` — Instalación limpia de dependencias.
+2. `npx tsc --noEmit` — Verificación de tipos en modo estricto.
+3. `npm run lint` — Análisis estático con ESLint (`eslint-config-next`).
+4. `npm run build` — Compilación de producción con Next.js.
+
+---
+
+## Instalación y Uso Local
+
+### Requisitos previos
+- Node.js 20+
+- npm
+
+### Pasos
+
+```bash
+# 1. Clonar el repositorio
+git clone https://github.com/albertrodrgzz/albert-portfolio.git
+cd albert-portfolio
+
+# 2. Instalar dependencias
+npm ci
+
+# 3. Iniciar servidor de desarrollo
+npm run dev
+```
+
+Abre [http://localhost:3000](http://localhost:3000) en tu navegador.
+
+### Comandos de verificación y build
+
+```bash
+# Verificación de tipos
+npx tsc --noEmit
+
+# Linter
+npm run lint
+
+# Build de producción
+npm run build
+
+# Servir build de producción
+npm run start
+```
