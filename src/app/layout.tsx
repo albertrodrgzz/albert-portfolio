@@ -20,22 +20,23 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL("https://albert-portfolio-chi.vercel.app"),
   title: {
-    default: "Albert Rodríguez | Full-Stack Developer & Software Engineer",
+    default:
+      "Albert Rodríguez | Desarrollador Web Full-Stack & Especialista en Infraestructura IT",
     template: "%s | Albert Rodríguez",
   },
   description:
-    "Portafolio profesional de Albert Rodríguez. Desarrollador Web Full-Stack y TSU en Informática, especializado en arquitectura de software, bases de datos relacionales y sistemas de alto impacto.",
+    "Portafolio profesional de Albert Rodríguez. Desarrollador Web Full-Stack & Especialista en Infraestructura IT, enfocado en aplicaciones web escalables, bases de datos relacionales y sistemas operativos en producción.",
   keywords: [
     "Albert Rodríguez",
-    "Full-Stack Developer",
-    "Software Engineer",
+    "Desarrollador Web Full-Stack",
+    "Especialista en Infraestructura IT",
     "Kredentia",
+    "SIGED",
     "Next.js",
     "TypeScript",
     "PHP MVC",
     "MySQL",
     "Docker",
-    "Arquitectura de Software",
     "Venezuela",
   ],
   authors: [{ name: "Albert Rodríguez", url: "https://albert-portfolio-chi.vercel.app" }],
@@ -44,24 +45,26 @@ export const metadata: Metadata = {
     type: "website",
     locale: "es_ES",
     url: "https://albert-portfolio-chi.vercel.app",
-    title: "Albert Rodríguez | Full-Stack Developer & Software Engineer",
+    title:
+      "Albert Rodríguez | Desarrollador Web Full-Stack & Especialista en Infraestructura IT",
     description:
-      "Desarrollador Web Full-Stack especializado en arquitectura de software, bases de datos y sistemas de alto impacto.",
-    siteName: "Albert Tech Studio",
+      "Desarrollador Web Full-Stack & Especialista en Infraestructura IT. Aplicaciones web escalables, bases de datos relacionales y sistemas operativos en producción.",
+    siteName: "Albert Rodríguez | Portafolio",
     images: [
       {
         url: "/albert-rodriguez-fullstack.webp",
         width: 720,
         height: 720,
-        alt: "Albert Rodríguez - Full-Stack Developer",
+        alt: "Albert Rodríguez - Desarrollador Web Full-Stack & Especialista en Infraestructura IT",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Albert Rodríguez | Full-Stack Developer & Software Engineer",
+    title:
+      "Albert Rodríguez | Desarrollador Web Full-Stack & Especialista en Infraestructura IT",
     description:
-      "Desarrollador Web Full-Stack especializado en arquitectura de software, bases de datos y sistemas de alto impacto.",
+      "Desarrollador Web Full-Stack & Especialista en Infraestructura IT. Aplicaciones web escalables, bases de datos relacionales y sistemas operativos en producción.",
     images: ["/albert-rodriguez-fullstack.webp"],
   },
   robots: {

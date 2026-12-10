@@ -1,4 +1,4 @@
-import type { ExperienceItem } from "@/types/portfolio";
+import type { EducationItem, ExperienceItem } from "@/types/portfolio";
 
 export const experienceData: ExperienceItem[] = [
   {
@@ -42,5 +42,33 @@ export const experienceData: ExperienceItem[] = [
       "Elaboración de documentación técnica clara y estructurada para procesos de soporte.",
       "Resolución ágil de incidencias operativas bajo presión con enfoque en continuidad del servicio.",
     ],
+  },
+];
+
+export const educationData: EducationItem[] = [
+  {
+    title: "Ingeniería en Informática",
+    institution: "Universidad Politécnica Territorial del Estado Bolívar (UPTEB)",
+    status: "En curso",
+  },
+  {
+    title: "T.S.U. en Informática",
+    institution: "Universidad Politécnica Territorial del Estado Bolívar (UPTEB)",
+    status: "Titulado",
+  },
+  {
+    title: "Python Essentials 1",
+    institution: "Cisco Networking Academy",
+    status: "En curso",
+  },
+  {
+    title: "Desarrollo Web (80h — HTML5 y CSS3)",
+    institution: "Google Actívate",
+    status: "Certificado",
+  },
+  {
+    title: "Edición de Páginas Web",
+    institution: "Campus Virtual INCES",
+    status: "Certificado",
   },
 ];

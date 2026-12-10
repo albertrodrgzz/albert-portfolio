@@ -38,67 +38,37 @@ export interface SkillCategory {
   skills: SkillItem[];
 }
 
-export interface ProjectStatusBadge {
-  label: string;
-  variant: "production" | "institution" | "commercial";
-  pulse?: boolean;
+export interface ProjectGalleryItem {
+  src: string;
+  alt: string;
+  caption: string;
 }
 
 export interface ProjectMetric {
-  value: string;
   label: string;
-  detail: string;
-  icon: LucideIcon;
-  color: string;
+  value: string;
 }
 
 export interface ProjectPipelineStep {
   step: string;
   title: string;
   description: string;
-  icon: LucideIcon;
-}
-
-export interface ProjectCapability {
-  title: string;
-  description: string;
-  icon: LucideIcon;
-  badge: string;
-}
-
-export interface ProjectDemoCredentials {
-  title: string;
-  subtitle: string;
-  user: string;
-  password: string;
 }
 
 export interface ProjectCaseStudy {
   id: string;
-  terminalHost: string;
-  badges: ProjectStatusBadge[];
-  platformLabel: string;
-  architectureLabel: string;
   title: string;
-  summary: {
-    prefix: string;
-    highlight: string;
-    suffix: string;
-  };
+  subtitle: string;
+  category: string;
+  status: string;
+  summary: string;
+  coverImage: string;
+  gallery: ProjectGalleryItem[];
   metrics: ProjectMetric[];
-  pipelineTitle: string;
-  pipelineStatusLabel: string;
   pipeline: ProjectPipelineStep[];
-  capabilities: ProjectCapability[];
-  techStack: string[];
-  demoCredentials?: ProjectDemoCredentials;
+  stack: string[];
+  repoUrl: string;
   demoUrl?: string;
-  demoLabel?: string;
-  repoUrl?: string;
-  repoLabel?: string;
-  image?: string;
-  imageAlt?: string;
-  institutionalLabel?: string;
 }
 
 export interface ExperienceItem {
@@ -111,6 +81,12 @@ export interface ExperienceItem {
   highlights: string[];
 }
 
+export interface EducationItem {
+  title: string;
+  institution: string;
+  status: string;
+}
+
 export interface ServiceItem {
   title: string;
   description: string;
@@ -118,11 +94,15 @@ export interface ServiceItem {
 }
 
 export interface ContactLink {
-  id: "github" | "whatsapp" | "email";
+  id: "github" | "whatsapp" | "email" | "linkedin";
   title: string;
   subtitle: string;
   href: string;
   actionLabel: string;
   external: boolean;
   copyValue?: string;
+}
+
+export interface ContactSocialConfig {
+  linkedin?: string;
 }

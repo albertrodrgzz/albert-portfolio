@@ -33,7 +33,7 @@ const codeSnippet = `interface Engineer {
 
 const albert: Engineer = {
   name: "Albert",
-  focus: ["SQL", "APIs", "Auto"],
+  focus: ["Full-Stack", "SQL", "Automation", "Infra"],
   status: "building",
 };`;
 
@@ -89,15 +89,10 @@ export default function HeroSection() {
               variants={item}
               className="max-w-xl text-base leading-relaxed text-neutral-300 sm:text-lg"
             >
-              Enfocado en{" "}
               <span className="font-medium text-emerald-400">
-                arquitectura de bases de datos
+                Desarrollador Web Full-Stack &amp; Especialista en Infraestructura IT.
               </span>{" "}
-              y{" "}
-              <span className="font-medium text-emerald-400">
-                desarrollo de aplicaciones
-              </span>
-              .
+              Construyo aplicaciones web escalables, bases de datos relacionales y sistemas operativos en producción.
             </motion.p>
 
             <motion.div variants={item} className="mt-2 flex flex-wrap items-center gap-3 sm:gap-4">

@@ -102,7 +102,7 @@ export const skillCategories: SkillCategory[] = [
         name: "Desarrollo asistido por IA (Claude Code, OpenRouter)",
         icon: Bot,
         highlight:
-          "Desarrollo asistido por IA para acelerar el ciclo de entrega y asegurar estándares de calidad de código",
+          "Aceleración del ciclo de entrega, debugging estructurado y estándares de calidad de código.",
       },
     ],
   },

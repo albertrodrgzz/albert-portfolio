@@ -1,276 +1,157 @@
-import {
-  Database,
-  FileCheck2,
-  FileSpreadsheet,
-  FileText,
-  FolderSearch,
-  Lock,
-  MessageCircle,
-  QrCode,
-  ScanLine,
-  Server,
-  ShieldCheck,
-  ShoppingBag,
-  Smartphone,
-  Users,
-  Zap,
-} from "lucide-react";
 import type { ProjectCaseStudy } from "@/types/portfolio";
 
 export const projectsData: ProjectCaseStudy[] = [
   {
     id: "kredentia-ispeb",
-    terminalHost: "kredentia.onrender.com",
-    badges: [
+    title: "Kredentia Platform",
+    subtitle: "Sistema de Certificación y Validación QR para Funcionarios",
+    category: "Institucional • ISPEB",
+    status: "Producción Interna",
+    summary:
+      "Emisión y validación pública de credenciales con hash SHA-256, ingesta masiva .xlsx ACID y exportación PDF/X-4 CMYK (8 tarjetas por pliego A4).",
+    coverImage: "/projects/kredentia/dashboard.webp",
+    gallery: [
       {
-        label: "Caso de Estudio Institucional - Producción",
-        variant: "production",
-        pulse: true,
+        src: "/projects/kredentia/dashboard.webp",
+        alt: "Dashboard principal de Kredentia Platform",
+        caption:
+          "Panel operativo con métricas de funcionarios certificados y control de emisiones.",
       },
       {
-        label: "ISPEB",
-        variant: "institution",
+        src: "/projects/kredentia/login.webp",
+        alt: "Pantalla de inicio de sesión de Kredentia Platform",
+        caption:
+          "Acceso administrativo autenticado para la gestión institucional de credenciales.",
+      },
+      {
+        src: "/projects/kredentia/directorio.webp",
+        alt: "Directorio de funcionarios en Kredentia Platform",
+        caption:
+          "Directorio con búsqueda, importación masiva .xlsx (ACID) y verificación QR SHA-256.",
+      },
+      {
+        src: "/projects/kredentia/reportes.webp",
+        alt: "Módulo de reportes y exportación PDF/X-4 CMYK en Kredentia",
+        caption:
+          "Exportación PDF/X-4 CMYK con grilla de 8 tarjetas por pliego A4 y diplomas oficiales.",
       },
     ],
-    platformLabel: "Kredentia Platform",
-    architectureLabel: "Sistema de Certificación y Validación QR para Funcionarios",
-    title: "Kredentia Platform — Certificación y Validación QR (ISPEB)",
-    summary: {
-      prefix:
-        "Sistema institucional en producción para emisión y verificación pública de credenciales oficiales con ",
-      highlight: "código QR criptográfico",
-      suffix:
-        ". Permite comprobar la autenticidad del funcionario en campo desde cualquier smartphone sin login, automatizando la importación masiva de nóminas (.xlsx) y la generación de diplomas oficiales en PDF.",
-    },
     metrics: [
-      {
-        value: "+200",
-        label: "Funcionarios",
-        detail: "Certificados con QR único",
-        icon: Users,
-        color: "text-emerald-400",
-      },
-      {
-        value: "0 Login",
-        label: "Validación QR",
-        detail: "Inspección instantánea en campo",
-        icon: ScanLine,
-        color: "text-sky-400",
-      },
-      {
-        value: ".xlsx",
-        label: "Ingesta Masiva",
-        detail: "Importación por lotes ACID",
-        icon: FileSpreadsheet,
-        color: "text-amber-400",
-      },
-      {
-        value: "PDF",
-        label: "Diplomas Auto",
-        detail: "Emisión oficial con FPDF/FPDI",
-        icon: FileCheck2,
-        color: "text-purple-400",
-      },
+      { label: "Certificados", value: "+200" },
+      { label: "Verificación QR", value: "SHA-256" },
+      { label: "Ingesta Lotes", value: ".xlsx ACID" },
+      { label: "Impresión", value: "PDF/X-4 A4" },
     ],
-    pipelineTitle: "Pipeline de Certificación y Validación QR",
-    pipelineStatusLabel: "Live System Flow",
     pipeline: [
       {
         step: "01",
-        title: "Ingesta por Lotes",
+        title: "Ingesta .xlsx ACID",
         description:
-          "Carga masiva de expedientes desde Excel (.xlsx) mediante PhpSpreadsheet",
-        icon: FileSpreadsheet,
+          "Importación masiva de nóminas mediante PhpSpreadsheet con transacciones ACID en MySQL.",
       },
       {
         step: "02",
-        title: "Emisión Criptográfica",
+        title: "Token QR SHA-256",
         description:
-          "Generación de token y QR único con Endroid QR vinculado al funcionario",
-        icon: QrCode,
+          "Generación de identificador único con hash SHA-256 y código QR vía Endroid QR.",
       },
       {
         step: "03",
-        title: "Escaneo en Campo",
+        title: "Validación Pública",
         description:
-          "Validación pública instantánea desde cualquier móvil sin requerir login",
-        icon: ScanLine,
+          "Escaneo instantáneo en campo desde cualquier smartphone sin requerir inicio de sesión.",
       },
       {
         step: "04",
-        title: "Diploma PDF Oficial",
+        title: "Exportación PDF/X-4",
         description:
-          "Renderizado dinámico de credenciales y certificados con FPDF & FPDI",
-        icon: FileCheck2,
+          "Renderizado de diplomas y pliegos PDF/X-4 CMYK (8 tarjetas por hoja A4) con FPDF/FPDI.",
       },
     ],
-    capabilities: [
-      {
-        title: "Validación Criptográfica QR",
-        description:
-          "Tokens únicos vinculados al expediente institucional para certificar funcionarios con validez oficial.",
-        icon: ShieldCheck,
-        badge: "Validación Criptográfica",
-      },
-      {
-        title: "Verificación Pública en Campo",
-        description:
-          "Consulta inmediata de cargo, estatus activo y autenticidad desde smartphone sin fricción ni inicio de sesión.",
-        icon: ScanLine,
-        badge: "Móvil & Zero-Login",
-      },
-      {
-        title: "Motor PDF Oficial en Servidor",
-        description:
-          "Generación automatizada de diplomas y credenciales mediante FPDF y FPDI con folios y sellos oficiales.",
-        icon: FileCheck2,
-        badge: "Automatización PDF",
-      },
-      {
-        title: "Pipeline ETL Masivo (.xlsx)",
-        description:
-          "Importación por lotes con PhpSpreadsheet, sanitización estricta y transacciones ACID en MySQL.",
-        icon: Database,
-        badge: "Procesamiento por Lotes",
-      },
-    ],
-    techStack: [
-      "PHP 8.3 Nativo (MVC)",
+    stack: [
+      "PHP 8.3 (MVC)",
       "MySQL",
       "Docker",
       "FPDF & FPDI",
       "PhpSpreadsheet",
       "Endroid QR",
     ],
-    demoCredentials: {
-      title: "Credenciales para Probar el Panel Administrativo",
-      subtitle: "Acceso evaluativo listo para iniciar sesión en la demo en vivo.",
-      user: "user@ispeb.gob.ve",
-      password: "user123",
-    },
-    image: "/projects/kredentia.webp",
-    imageAlt: "Captura del sistema Kredentia Platform para certificación y validación QR",
-    institutionalLabel: "Proyecto Institucional — Código y Arquitectura",
     repoUrl: "https://github.com/albertrodrgzz/docencia_qr",
-    repoLabel: "Ver Código en GitHub",
   },
   {
     id: "siged-ispeb",
-    terminalHost: "siged.ispeb.internal",
-    badges: [
+    title: "SIGED — Expedientes Digitales",
+    subtitle: "Plataforma de Control Administrativo y Digitalización",
+    category: "Institucional • ISPEB",
+    status: "Implementación Institucional Activa",
+    summary:
+      "Centralización de expedientes para ~50 usuarios de Telemática con búsqueda ágil, logs de auditoría de acceso y reportes en TCPDF.",
+    coverImage: "/projects/siged/dashboard.webp",
+    gallery: [
       {
-        label: "Implementación Institucional Activa",
-        variant: "production",
-        pulse: true,
+        src: "/projects/siged/dashboard.webp",
+        alt: "Módulo de estadísticas de SIGED ISPEB",
+        caption:
+          "Módulo de estadísticas operativas y resumen general de expedientes digitalizados.",
       },
       {
-        label: "ISPEB",
-        variant: "institution",
+        src: "/projects/siged/login.webp",
+        alt: "Inicio de sesión de SIGED ISPEB",
+        caption:
+          "Autenticación institucional con control de acceso por roles y registro de sesión.",
+      },
+      {
+        src: "/projects/siged/expedientes.webp",
+        alt: "Directorio de expedientes en SIGED",
+        caption:
+          "Directorio centralizado de expedientes con búsqueda rápida y filtros administrativos.",
+      },
+      {
+        src: "/projects/siged/perfil.webp",
+        alt: "Ficha del funcionario en SIGED",
+        caption:
+          "Ficha digital del funcionario con historial administrativo y documentos asociados.",
+      },
+      {
+        src: "/projects/siged/vacaciones.webp",
+        alt: "Balance vacacional en SIGED",
+        caption:
+          "Módulo de balance vacacional y emisión de constancias institucionales en TCPDF.",
       },
     ],
-    platformLabel: "SIGED Platform",
-    architectureLabel: "Plataforma de Control Administrativo y Digitalización",
-    title: "SIGED — Sistema de Gestión de Expedientes Digitales (ISPEB)",
-    summary: {
-      prefix:
-        "Plataforma web interna diseñada para la Dirección de Telemática que centraliza expedientes administrativos en ",
-      highlight: "archivos digitales auditables",
-      suffix:
-        ", reduciendo drásticamente los tiempos de consulta física y garantizando trazabilidad completa mediante logs de auditoría de acceso y generación de reportes en TCPDF.",
-    },
     metrics: [
-      {
-        value: "~50",
-        label: "Usuarios",
-        detail: "Dirección de Telemática digitalizada",
-        icon: Users,
-        color: "text-emerald-400",
-      },
-      {
-        value: "100% DB",
-        label: "Centralización",
-        detail: "Registros unificados en MySQL",
-        icon: Database,
-        color: "text-sky-400",
-      },
-      {
-        value: "Segundos",
-        label: "Consulta Ágil",
-        detail: "Reducción de búsqueda física",
-        icon: FolderSearch,
-        color: "text-amber-400",
-      },
-      {
-        value: "Audit Log",
-        label: "Trazabilidad",
-        detail: "Registro de accesos y acciones",
-        icon: Lock,
-        color: "text-purple-400",
-      },
+      { label: "Usuarios Activos", value: "~50" },
+      { label: "Arquitectura", value: "PHP MVC" },
+      { label: "Trazabilidad", value: "Audit Logs" },
+      { label: "Reportes", value: "TCPDF" },
     ],
-    pipelineTitle: "Flujo de Digitalización y Control Administrativo",
-    pipelineStatusLabel: "MVC Audit Pipeline",
     pipeline: [
       {
         step: "01",
-        title: "Registro & Indexado",
+        title: "Registro MVC",
         description:
-          "Captura estructurada de expedientes administrativos bajo arquitectura MVC",
-        icon: FileText,
+          "Captura estructurada de expedientes administrativos bajo arquitectura PHP MVC.",
       },
       {
         step: "02",
-        title: "Persistencia Segura",
+        title: "Persistencia MySQL",
         description:
-          "Almacenamiento relacional centralizado en MySQL con control de integridad",
-        icon: Database,
+          "Centralización relacional de registros eliminando búsquedas físicas en archivo.",
       },
       {
         step: "03",
         title: "Auditoría de Acceso",
         description:
-          "Bitácora automática de consultas, modificaciones y usuario responsable",
-        icon: Lock,
+          "Logs automáticos de consultas y modificaciones por usuario en Dirección de Telemática.",
       },
       {
         step: "04",
         title: "Reportes TCPDF",
         description:
-          "Exportación de fichas y constancias administrativas listas para archivo",
-        icon: FileCheck2,
+          "Generación de fichas administrativas y constancias vacacionales listas para impresión.",
       },
     ],
-    capabilities: [
-      {
-        title: "Centralización de Expedientes",
-        description:
-          "Unificación de registros administrativos de la Dirección de Telemática en una base de datos relacional consultable.",
-        icon: Database,
-        badge: "MySQL & MVC",
-      },
-      {
-        title: "Búsqueda Rápida Multi-Criterio",
-        description:
-          "Localización inmediata de expedientes y documentos sin depender de archivos físicos.",
-        icon: FolderSearch,
-        badge: "Eficiencia Operativa",
-      },
-      {
-        title: "Logs de Auditoría de Acceso",
-        description:
-          "Trazabilidad de cada consulta y operación realizada por los ~50 usuarios del sistema.",
-        icon: Lock,
-        badge: "Control & Seguridad",
-      },
-      {
-        title: "Generación de Documentos TCPDF",
-        description:
-          "Emisión automatizada de reportes y comprobantes administrativos con formato institucional.",
-        icon: FileText,
-        badge: "Reportes PDF",
-      },
-    ],
-    techStack: [
+    stack: [
       "PHP",
       "MySQL",
       "JavaScript",
@@ -278,135 +159,65 @@ export const projectsData: ProjectCaseStudy[] = [
       "TCPDF",
       "Arquitectura MVC",
     ],
-    image: "/projects/siged.webp",
-    imageAlt: "Captura del Sistema de Gestión de Expedientes Digitales SIGED",
-    institutionalLabel: "Proyecto Institucional — Código y Arquitectura",
-    repoUrl: "https://github.com/albertrodrgzz",
-    repoLabel: "Ver Código en GitHub",
+    repoUrl: "https://github.com/albertrodrgzz/ISPEB_Expedientes",
   },
   {
     id: "catalogo-overlock",
-    terminalHost: "overlock.catalog.app",
-    badges: [
+    title: "Catálogo Web Overlock",
+    subtitle: "E-Commerce Catalog & Mobile-First Order System",
+    category: "Comercial • E-Commerce",
+    status: "Proyecto Comercial",
+    summary:
+      "Catálogo mobile-first en Next.js y TypeScript con visualización ágil de stock, enrutamiento estricto y conversión directa vía WhatsApp Click-to-Chat.",
+    coverImage: "/projects/overlock/home.webp",
+    gallery: [
       {
-        label: "Proyecto Comercial / Producción",
-        variant: "commercial",
-        pulse: true,
+        src: "/projects/overlock/home.webp",
+        alt: "Vista principal del Catálogo Web Overlock",
+        caption:
+          "Interfaz mobile-first optimizada para explorar stock y enviar pedidos por WhatsApp Click-to-Chat.",
       },
     ],
-    platformLabel: "Overlock Storefront",
-    architectureLabel: "E-Commerce Catalog & Mobile-First Order System",
-    title: "Catálogo Web Overlock — E-Commerce & Pedidos por WhatsApp",
-    summary: {
-      prefix:
-        "Catálogo comercial mobile-first desarrollado con Next.js y TypeScript para exhibición ágil de productos y ",
-      highlight: "conversión directa a pedido por WhatsApp",
-      suffix:
-        ", combinando enrutamiento estricto, visualización clara de stock disponible y micro-interacciones fluidas con Framer Motion.",
-    },
     metrics: [
-      {
-        value: "Mobile 1st",
-        label: "UX Adaptativa",
-        detail: "Interfaz optimizada para móviles",
-        icon: Smartphone,
-        color: "text-emerald-400",
-      },
-      {
-        value: "En Vivo",
-        label: "Stock Ágil",
-        detail: "Visualización rápida de catálogo",
-        icon: ShoppingBag,
-        color: "text-sky-400",
-      },
-      {
-        value: "Typed",
-        label: "Rutas Estrictas",
-        detail: "App Router + TypeScript estricto",
-        icon: Zap,
-        color: "text-amber-400",
-      },
-      {
-        value: "1-Click",
-        label: "Conversión WA",
-        detail: "Pedido prearmado vía WhatsApp API",
-        icon: MessageCircle,
-        color: "text-purple-400",
-      },
+      { label: "Diseño", value: "Mobile-First" },
+      { label: "Pedidos", value: "Click-to-Chat" },
+      { label: "Enrutamiento", value: "App Router" },
+      { label: "Tipado", value: "TS Estricto" },
     ],
-    pipelineTitle: "Flujo de Compra y Conversión Directa",
-    pipelineStatusLabel: "Mobile-First Flow",
     pipeline: [
       {
         step: "01",
-        title: "Exploración Mobile-First",
+        title: "UX Mobile-First",
         description:
-          "Navegación fluida por categorías y fichas de producto con Tailwind CSS",
-        icon: Smartphone,
+          "Exploración rápida de catálogo diseñada para navegación táctil en smartphones.",
       },
       {
         step: "02",
         title: "Consulta de Stock",
         description:
-          "Visualización ágil de disponibilidad, variantes y detalles del producto",
-        icon: ShoppingBag,
+          "Visualización ágil de productos disponibles, variantes y precios actualizados.",
       },
       {
         step: "03",
-        title: "Enrutamiento Estricto",
+        title: "Rutas Estrictas",
         description:
-          "Navegación rápida y tipada con Next.js App Router y Framer Motion",
-        icon: Server,
+          "Enrutamiento tipado con Next.js App Router, TypeScript y transiciones Framer Motion.",
       },
       {
         step: "04",
-        title: "Pedido por WhatsApp",
+        title: "WhatsApp Click-to-Chat",
         description:
-          "Generación automática del resumen de compra directo a WhatsApp API",
-        icon: MessageCircle,
+          "Conversión directa enviando el resumen del pedido prearmado al canal comercial.",
       },
     ],
-    capabilities: [
-      {
-        title: "Interfaz Optimizada para Móviles",
-        description:
-          "Diseño mobile-first pensado para compradores que navegan y realizan pedidos desde smartphone.",
-        icon: Smartphone,
-        badge: "Tailwind & Motion",
-      },
-      {
-        title: "Visualización Ágil de Stock",
-        description:
-          "Presentación clara de disponibilidad y catálogo con carga rápida y filtrado directo.",
-        icon: ShoppingBag,
-        badge: "Catálogo Dinámico",
-      },
-      {
-        title: "Enrutamiento Estricto en Next.js",
-        description:
-          "Estructura modular con TypeScript estricto para mantener integridad de rutas y datos.",
-        icon: Server,
-        badge: "Next.js & TS",
-      },
-      {
-        title: "Conversión Directa a WhatsApp",
-        description:
-          "Integración con WhatsApp API para enviar el detalle del pedido listo para concretar la venta.",
-        icon: MessageCircle,
-        badge: "WhatsApp API",
-      },
-    ],
-    techStack: [
+    stack: [
       "React",
       "Next.js",
       "TypeScript",
       "Tailwind CSS",
       "Framer Motion",
-      "WhatsApp API Integration",
+      "WhatsApp Click-to-Chat",
     ],
-    image: "/projects/overlock.webp",
-    imageAlt: "Captura del Catálogo Web Overlock optimizado para móviles",
-    repoUrl: "https://github.com/albertrodrgzz",
-    repoLabel: "Ver Repositorio",
+    repoUrl: "https://github.com/albertrodrgzz/catalogo_overlock",
   },
 ];

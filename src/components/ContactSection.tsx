@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { Check, Copy, MessageCircle } from "lucide-react";
 import { motion, type Variants } from "framer-motion";
-import { GithubIcon } from "@/components/icons/SocialIcons";
+import { GithubIcon, LinkedinIcon } from "@/components/icons/SocialIcons";
 import SectionHeading from "@/components/SectionHeading";
 import { contactLinks } from "@/data/contact";
 import type { ContactLink } from "@/types/portfolio";
@@ -26,6 +26,9 @@ const item: Variants = {
 function renderContactIcon(id: ContactLink["id"]) {
   if (id === "github") {
     return <GithubIcon className="h-7 w-7" />;
+  }
+  if (id === "linkedin") {
+    return <LinkedinIcon className="h-7 w-7" />;
   }
   return <MessageCircle className="h-7 w-7" />;
 }

@@ -1,9 +1,9 @@
 "use client";
 
-import { Briefcase, Calendar, MapPin } from "lucide-react";
+import { Award, Briefcase, Calendar, GraduationCap, MapPin } from "lucide-react";
 import { motion, type Variants } from "framer-motion";
 import SectionHeading from "@/components/SectionHeading";
-import { experienceData } from "@/data/experience";
+import { educationData, experienceData } from "@/data/experience";
 
 const container: Variants = {
   hidden: {},
@@ -88,6 +88,59 @@ export default function ExperienceSection() {
               </ul>
             </motion.article>
           ))}
+        </motion.div>
+
+        {/* Sub-bloque: Formación y Certificaciones */}
+        <motion.div
+          variants={container}
+          initial="hidden"
+          whileInView="show"
+          viewport={{ once: true, margin: "-50px" }}
+          className="mt-12"
+        >
+          <motion.div
+            variants={item}
+            className="mb-5 flex items-center gap-2.5 border-b border-neutral-800 pb-3"
+          >
+            <GraduationCap className="h-5 w-5 text-emerald-400" />
+            <h3 className="font-mono text-base font-semibold text-neutral-100 sm:text-lg">
+              Formación y Certificaciones
+            </h3>
+          </motion.div>
+
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+            {educationData.map((edu) => (
+              <motion.div
+                key={`${edu.title}-${edu.institution}`}
+                variants={item}
+                className="flex items-start justify-between gap-3 rounded-xl border border-neutral-800 bg-black/40 p-4 backdrop-blur-md transition-all duration-300 hover:border-emerald-500/40 hover:bg-neutral-900/60"
+              >
+                <div className="flex items-start gap-3">
+                  <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-neutral-800 bg-neutral-950 text-emerald-400">
+                    <Award className="h-4 w-4" />
+                  </span>
+                  <div className="flex flex-col gap-0.5">
+                    <span className="font-mono text-sm font-semibold text-neutral-100">
+                      {edu.title}
+                    </span>
+                    <span className="font-sans text-xs text-neutral-400">
+                      {edu.institution}
+                    </span>
+                  </div>
+                </div>
+
+                <span
+                  className={`shrink-0 rounded-full border px-2.5 py-0.5 font-mono text-[11px] font-semibold ${
+                    edu.status === "En curso"
+                      ? "border-amber-500/30 bg-amber-500/10 text-amber-400"
+                      : "border-emerald-500/30 bg-emerald-500/10 text-emerald-400"
+                  }`}
+                >
+                  {edu.status}
+                </span>
+              </motion.div>
+            ))}
+          </div>
         </motion.div>
       </div>
     </section>

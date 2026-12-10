@@ -33,7 +33,7 @@ El proyecto separa de forma estricta los contratos de tipos, la capa de datos y 
 └── src/
     ├── app/                         # App Router, layout global y estilos
     ├── types/
-    │   └── portfolio.ts             # Interfaces estrictas (Profile, SkillCategory, ProjectCaseStudy, etc.)
+    │   └── portfolio.ts             # Interfaces estrictas (Profile, ExperienceItem, EducationItem, SkillCategory, ProjectCaseStudy, etc.)
     ├── data/                        # Capa de datos tipada (sin lógica de UI)
     │   ├── profile.ts
     │   ├── experience.ts

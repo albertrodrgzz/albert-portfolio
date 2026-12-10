@@ -1,4 +1,8 @@
-import type { ContactLink } from "@/types/portfolio";
+import type { ContactLink, ContactSocialConfig } from "@/types/portfolio";
+
+export const socialConfig: ContactSocialConfig = {
+  linkedin: "",
+};
 
 export const contactLinks: ContactLink[] = [
   {
@@ -26,4 +30,16 @@ export const contactLinks: ContactLink[] = [
     external: false,
     copyValue: "albertro023@gmail.com",
   },
+  ...(socialConfig.linkedin?.trim()
+    ? [
+        {
+          id: "linkedin" as const,
+          title: "LinkedIn",
+          subtitle: "Perfil profesional",
+          href: socialConfig.linkedin.trim(),
+          actionLabel: "./perfil-linkedin ↗",
+          external: true,
+        },
+      ]
+    : []),
 ];

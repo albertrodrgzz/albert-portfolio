@@ -1,9 +1,12 @@
 "use client";
 
+import { useState } from "react";
 import { motion, type Variants } from "framer-motion";
 import SectionHeading from "@/components/SectionHeading";
 import ProjectCard from "@/components/projects/ProjectCard";
+import ProjectModal from "@/components/projects/ProjectModal";
 import { projectsData } from "@/data/projects";
+import type { ProjectCaseStudy } from "@/types/portfolio";
 
 const container: Variants = {
   hidden: {},
@@ -18,6 +21,9 @@ const item: Variants = {
 };
 
 export default function ProjectsSection() {
+  const [selectedProject, setSelectedProject] =
+    useState<ProjectCaseStudy | null>(null);
+
   return (
     <section
       id="proyectos"
@@ -35,13 +41,23 @@ export default function ProjectsSection() {
           initial="hidden"
           whileInView="show"
           viewport={{ once: true, margin: "-50px" }}
-          className="mt-10 flex flex-col gap-8"
+          className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2"
         >
           {projectsData.map((project) => (
-            <ProjectCard key={project.id} project={project} variants={item} />
+            <ProjectCard
+              key={project.id}
+              project={project}
+              onSelect={setSelectedProject}
+              variants={item}
+            />
           ))}
         </motion.div>
       </div>
+
+      <ProjectModal
+        project={selectedProject}
+        onClose={() => setSelectedProject(null)}
+      />
     </section>
   );
 }
