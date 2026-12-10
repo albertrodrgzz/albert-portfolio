@@ -1,17 +1,16 @@
 "use client";
 
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Download, Mail } from "lucide-react";
 import { GithubIcon } from "@/components/icons/SocialIcons";
 import { motion, type Variants } from "framer-motion";
 import MagneticButton from "@/components/MagneticButton";
+import { profileData } from "@/data/profile";
 import { useTypingEffect } from "@/hooks/useTypingEffect";
 
-const GITHUB_URL = "https://github.com/albertrodrgzz";
-
 const skillPhrases = [
-  "Especialista en desarrollo web...",
-  "Arquitectura de Base de Datos...",
-  "Automatización de Negocios...",
+  "Desarrollador Web Full-Stack...",
+  "Especialista en Infraestructura IT...",
+  "Arquitectura de Bases de Datos...",
 ];
 
 const container: Variants = {
@@ -111,18 +110,34 @@ export default function HeroSection() {
                 ./contacto
               </MagneticButton>
 
-              <div className="flex items-center gap-2 pl-0 sm:pl-1">
-                <a
-                  href={GITHUB_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="GitHub de Albert Rodríguez"
-                  className="group flex h-[42px] items-center gap-2 rounded-md border border-neutral-800 bg-neutral-900/80 px-3.5 text-xs font-semibold text-neutral-300 transition-all hover:border-emerald-500/50 hover:bg-neutral-800 hover:text-emerald-400"
-                >
-                  <GithubIcon className="h-4 w-4 text-emerald-400 transition-transform group-hover:scale-110" />
-                  <span>GitHub</span>
-                </a>
-              </div>
+              <a
+                href={profileData.cvPath}
+                download
+                className="group inline-flex h-[42px] items-center gap-2 rounded-md border border-emerald-500/40 bg-emerald-500/10 px-4 font-mono text-xs font-semibold text-emerald-400 transition-all hover:border-emerald-400 hover:bg-emerald-500/20 hover:shadow-[0_0_20px_rgba(16,185,129,0.2)]"
+              >
+                <Download className="h-4 w-4 transition-transform group-hover:translate-y-0.5" />
+                <span>Descargar CV (PDF)</span>
+              </a>
+
+              <a
+                href={profileData.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="GitHub de Albert Rodríguez"
+                className="group flex h-[42px] items-center gap-2 rounded-md border border-neutral-800 bg-neutral-900/80 px-3.5 text-xs font-semibold text-neutral-300 transition-all hover:border-emerald-500/50 hover:bg-neutral-800 hover:text-emerald-400"
+              >
+                <GithubIcon className="h-4 w-4 text-emerald-400 transition-transform group-hover:scale-110" />
+                <span>GitHub</span>
+              </a>
+
+              <a
+                href={`mailto:${profileData.email}`}
+                aria-label={`Enviar correo a ${profileData.email}`}
+                className="group flex h-[42px] items-center gap-2 rounded-md border border-neutral-800 bg-neutral-900/80 px-3.5 font-mono text-xs text-neutral-300 transition-all hover:border-emerald-500/50 hover:bg-neutral-800 hover:text-emerald-400"
+              >
+                <Mail className="h-4 w-4 text-emerald-400 transition-transform group-hover:scale-110" />
+                <span>{profileData.email}</span>
+              </a>
             </motion.div>
           </div>
         </motion.div>

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from "react";
+import { useRef, useSyncExternalStore, type MouseEvent, type ReactNode } from "react";
 import Link from "next/link";
 import { motion, useMotionValue, useSpring } from "framer-motion";
 
@@ -18,6 +18,22 @@ const variantClasses: Record<NonNullable<MagneticButtonProps["variant"]>, string
   secondary: "text-neutral-300 hover:text-neutral-100",
 };
 
+const HOVER_MEDIA_QUERY = "(hover: hover) and (pointer: fine)";
+
+function subscribeToHoverCapability(callback: () => void) {
+  const mediaQuery = window.matchMedia(HOVER_MEDIA_QUERY);
+  mediaQuery.addEventListener("change", callback);
+  return () => mediaQuery.removeEventListener("change", callback);
+}
+
+function getHoverCapabilitySnapshot() {
+  return window.matchMedia(HOVER_MEDIA_QUERY).matches;
+}
+
+function getHoverCapabilityServerSnapshot() {
+  return false;
+}
+
 export default function MagneticButton({
   href,
   children,
@@ -27,25 +43,16 @@ export default function MagneticButton({
   onClick,
 }: MagneticButtonProps) {
   const ref = useRef<HTMLDivElement>(null);
-  const [canHover, setCanHover] = useState(false);
+  const canHover = useSyncExternalStore(
+    subscribeToHoverCapability,
+    getHoverCapabilitySnapshot,
+    getHoverCapabilityServerSnapshot,
+  );
 
   const x = useMotionValue(0);
   const y = useMotionValue(0);
   const springX = useSpring(x, { stiffness: 150, damping: 15, mass: 0.2 });
   const springY = useSpring(y, { stiffness: 150, damping: 15, mass: 0.2 });
-
-  useEffect(() => {
-    // Detecta si el dispositivo soporta puntero fino y eventos hover reales
-    const mediaQuery = window.matchMedia("(hover: hover) and (pointer: fine)");
-    setCanHover(mediaQuery.matches);
-
-    function handleMediaChange(event: MediaQueryListEvent) {
-      setCanHover(event.matches);
-    }
-
-    mediaQuery.addEventListener("change", handleMediaChange);
-    return () => mediaQuery.removeEventListener("change", handleMediaChange);
-  }, []);
 
   function handleMouseMove(event: MouseEvent<HTMLDivElement>) {
     if (!canHover) return;

@@ -23,8 +23,10 @@ export function useTypingEffect(
     if (!isDeleting && text === currentPhrase) {
       timeout = setTimeout(() => setIsDeleting(true), pauseDuration);
     } else if (isDeleting && text === "") {
-      setIsDeleting(false);
-      setPhraseIndex((prev) => (prev + 1) % phrases.length);
+      timeout = setTimeout(() => {
+        setIsDeleting(false);
+        setPhraseIndex((prev) => (prev + 1) % phrases.length);
+      }, 0);
     } else {
       const nextText = isDeleting
         ? currentPhrase.slice(0, text.length - 1)

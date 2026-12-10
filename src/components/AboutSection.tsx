@@ -4,25 +4,8 @@ import { useState } from "react";
 import Image from "next/image";
 import { motion, type Variants } from "framer-motion";
 import SectionHeading from "@/components/SectionHeading";
-
-type ProfileField = {
-  key: string;
-  value: string | number | boolean;
-  type: "string" | "number" | "boolean";
-};
-
-const profile: ProfileField[] = [
-  {
-    key: "nombre",
-    value: "Albert Nazareth Rodríguez Sifontes",
-    type: "string",
-  },
-  { key: "experiencia", value: "+2 años en desarrollo de software", type: "string" },
-  { key: "especialidad", value: "Full-Stack & Arquitectura MVC", type: "string" },
-  { key: "ubicacion", value: "Ciudad Bolívar, Venezuela", type: "string" },
-  { key: "titulo", value: "TSU en Informática", type: "string" },
-  { key: "disponible", value: true, type: "boolean" },
-];
+import { profileData } from "@/data/profile";
+import type { ProfileField } from "@/types/portfolio";
 
 const valueColor: Record<ProfileField["type"], string> = {
   string: "text-emerald-400",
@@ -48,9 +31,13 @@ const item: Variants = {
 
 export default function AboutSection() {
   const [isRevealed, setIsRevealed] = useState(false);
+  const { avatar, fields, bio } = profileData;
 
   return (
-    <section id="sobre-mi" className="scroll-mt-24 px-4 py-16 sm:px-8 sm:py-20 md:px-12 md:py-24">
+    <section
+      id="sobre-mi"
+      className="scroll-mt-24 px-4 py-16 sm:px-8 sm:py-20 md:px-12 md:py-24"
+    >
       <motion.div
         variants={container}
         initial="hidden"
@@ -89,8 +76,8 @@ export default function AboutSection() {
               className="relative block rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
             >
               <Image
-                alt="Albert Rodríguez - Full-Stack Developer"
-                src="/albert-rodriguez-fullstack.webp"
+                alt={avatar.alt}
+                src={avatar.src}
                 width={400}
                 height={400}
                 priority
@@ -119,7 +106,7 @@ export default function AboutSection() {
               <pre className="font-mono overflow-x-auto p-6 text-sm leading-relaxed sm:text-base">
                 <code>
                   <span className="text-neutral-400">{"{"}</span>
-                  {profile.map((field, index) => (
+                  {fields.map((field, index) => (
                     <span key={field.key} className="block pl-4">
                       <span className="text-sky-400">
                         &quot;{field.key}&quot;
@@ -128,7 +115,7 @@ export default function AboutSection() {
                       <span className={valueColor[field.type]}>
                         {formatValue(field)}
                       </span>
-                      {index < profile.length - 1 && (
+                      {index < fields.length - 1 && (
                         <span className="text-neutral-400">,</span>
                       )}
                     </span>
@@ -140,30 +127,13 @@ export default function AboutSection() {
 
             <motion.div
               variants={item}
-              className="mt-8 flex flex-col gap-6 font-sans text-sm leading-relaxed text-neutral-300 sm:text-base"
+              className="mt-8 flex flex-col gap-4 font-sans text-sm leading-relaxed text-neutral-300 sm:text-base"
             >
               <p>
-                <span className="mb-1 block font-mono text-xs tracking-wider text-emerald-400/90">// trayectoria</span>
-                Mi trayectoria técnica combina experiencia en soporte institucional (ISPEB) y atención al cliente especializado, lo que me otorgó un entendimiento profundo sobre cómo los usuarios finales operan sistemas en entornos reales y bajo presión operativa.
-              </p>
-
-              <p>
-                <span className="mb-1 block font-mono text-xs tracking-wider text-emerald-400/90">
-                  // enfoque e ingeniería
+                <span className="mb-1.5 block font-mono text-xs tracking-wider text-emerald-400/90">
+                  {bio.comment}
                 </span>
-                He evolucionado este perfil hacia la{" "}
-                <span className="font-medium text-emerald-400">
-                  Arquitectura de Software
-                </span>
-                , el diseño de{" "}
-                <span className="font-medium text-emerald-400">
-                  Bases de Datos Relacionales (ACID)
-                </span>{" "}
-                y la{" "}
-                <span className="font-medium text-emerald-400">
-                  Automatización de Procesos de Negocio
-                </span>
-                , construyendo sistemas escalables como plataformas de gestión de expedientes clínicos y vigilancia epidemiológica desplegadas en la nube.
+                {bio.summary}
               </p>
             </motion.div>
           </div>

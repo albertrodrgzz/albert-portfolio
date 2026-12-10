@@ -1,46 +1,21 @@
-import type { LucideIcon } from "lucide-react";
-import { Database, LayoutPanelLeft, Workflow } from "lucide-react";
 import SectionHeading from "@/components/SectionHeading";
-
-interface Service {
-  title: string;
-  description: string;
-  icon: LucideIcon;
-}
-
-const services: Service[] = [
-  {
-    title: "Arquitectura Frontend",
-    description:
-      "Interfaces modulares y escalables con Next.js, TypeScript y Tailwind, pensadas para rendimiento y mantenibilidad a largo plazo.",
-    icon: LayoutPanelLeft,
-  },
-  {
-    title: "Bases de Datos",
-    description:
-      "Diseño de esquemas relacionales, optimización de consultas e integridad de datos para sistemas que no pueden fallar.",
-    icon: Database,
-  },
-  {
-    title: "Automatización",
-    description:
-      "Scripts, pipelines y jobs programados que eliminan tareas manuales repetitivas y reducen el margen de error humano.",
-    icon: Workflow,
-  },
-];
+import { servicesData } from "@/data/services";
 
 export default function ServicesSection() {
   return (
-    <section id="servicios" className="scroll-mt-24 px-4 py-16 sm:px-8 sm:py-20 md:px-12 md:py-24">
+    <section
+      id="servicios"
+      className="scroll-mt-24 px-4 py-16 sm:px-8 sm:py-20 md:px-12 md:py-24"
+    >
       <div className="mx-auto max-w-5xl">
         <SectionHeading
-          index="04"
+          index="05"
           command="cat ./servicios.json"
           title="Servicios"
         />
 
         <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-3">
-          {services.map(({ title, description, icon: Icon }) => (
+          {servicesData.map(({ title, description, icon: Icon }) => (
             <div
               key={title}
               className="flex flex-col gap-4 rounded-lg border border-neutral-800 bg-neutral-900/40 p-6"
