@@ -30,10 +30,22 @@ export const projectsData: ProjectCaseStudy[] = [
           "Directorio con búsqueda, importación masiva .xlsx (ACID) y verificación QR SHA-256.",
       },
       {
-        src: "/projects/kredentia/reportes.webp",
+        src: "/projects/kredentia/credencial-qr.webp",
+        alt: "Vista pública de validación de credencial QR en Kredentia",
+        caption:
+          "Validación pública en campo mediante código QR y hash SHA-256 sin requerir inicio de sesión.",
+      },
+      {
+        src: "/projects/kredentia/reportes-pdf.webp",
         alt: "Módulo de reportes y exportación PDF/X-4 CMYK en Kredentia",
         caption:
           "Exportación PDF/X-4 CMYK con grilla de 8 tarjetas por pliego A4 y diplomas oficiales.",
+      },
+      {
+        src: "/projects/kredentia/usuarios-rbac.webp",
+        alt: "Gestión de usuarios y roles RBAC en Kredentia Platform",
+        caption:
+          "Control de acceso basado en roles (RBAC) para operadores y administradores institucionales.",
       },
     ],
     metrics: [
