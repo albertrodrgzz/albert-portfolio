@@ -78,7 +78,7 @@ function ProjectModalContent({
         exit={{ opacity: 0, scale: 0.97, y: 12 }}
         transition={{ duration: 0.2, ease: "easeOut" }}
         onClick={(event) => event.stopPropagation()}
-        className="relative flex max-h-[90vh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl border border-neutral-800 bg-neutral-950 shadow-2xl"
+        className="relative flex max-h-[92vh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-neutral-800 bg-neutral-950 shadow-2xl"
       >
         {/* Header del Modal */}
         <div className="flex items-start justify-between gap-4 border-b border-neutral-800 bg-neutral-900/90 px-5 py-4 sm:px-6">
@@ -117,13 +117,13 @@ function ProjectModalContent({
           {/* Galería / Carrusel superior */}
           {activeSlide && (
             <div className="flex flex-col gap-3">
-              <div className="relative aspect-video w-full overflow-hidden rounded-xl border border-neutral-800 bg-neutral-900">
+              <div className="relative aspect-video w-full overflow-hidden rounded-xl border border-neutral-800 bg-neutral-950">
                 <Image
                   src={activeSlide.src}
                   alt={activeSlide.alt}
                   fill
-                  sizes="(max-width: 768px) 100vw, 896px"
-                  className="object-cover object-top"
+                  sizes="(max-width: 768px) 100vw, 1024px"
+                  className="object-contain p-1"
                 />
 
                 {totalImages > 1 && (

@@ -28,13 +28,13 @@ export default function ProjectCard({
       className="group flex flex-col overflow-hidden rounded-2xl border border-neutral-800 bg-neutral-950/80 backdrop-blur-xl transition-all duration-300 hover:border-emerald-500/40 hover:shadow-[0_0_28px_rgba(16,185,129,0.12)]"
     >
       {/* 1. Imagen superior aspect-video */}
-      <div className="relative aspect-video w-full overflow-hidden border-b border-neutral-800 bg-neutral-900">
+      <div className="relative aspect-video w-full overflow-hidden border-b border-neutral-800 bg-neutral-950">
         <Image
           src={project.coverImage}
           alt={project.title}
           fill
           sizes="(max-width: 768px) 100vw, 50vw"
-          className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
+          className="object-contain p-1 transition-transform duration-500 group-hover:scale-[1.03]"
         />
 
         <div
