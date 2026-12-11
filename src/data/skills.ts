@@ -3,7 +3,6 @@ import {
   Bot,
   Boxes,
   Code2,
-  Component,
   Cpu,
   Database,
   FileCode2,
@@ -12,9 +11,7 @@ import {
   LayoutPanelLeft,
   Network,
   Paintbrush,
-  Printer,
   Server,
-  Table2,
   TerminalSquare,
   Wrench,
 } from "lucide-react";
@@ -30,7 +27,7 @@ export const skillCategories: SkillCategory[] = [
       {
         name: "React & Next.js",
         icon: AppWindow,
-        highlight: "App Router • Server & Client Components • Hooks y estado modular",
+        highlight: "App Router • Server & Client Components • UI modular",
       },
       {
         name: "TypeScript & JavaScript (ES6+)",
@@ -38,14 +35,14 @@ export const skillCategories: SkillCategory[] = [
         highlight: "Tipado estricto • Código asíncrono • Arquitectura mantenible",
       },
       {
-        name: "HTML5 & CSS3",
-        icon: Code2,
-        highlight: "Maquetación semántica • Diseño responsivo • Accesibilidad web",
-      },
-      {
         name: "Tailwind CSS & Bootstrap",
         icon: Paintbrush,
-        highlight: "Sistemas de diseño utilitarios • UI adaptativa multi-dispositivo",
+        highlight: "Diseño mobile-first • Sistemas utilitarios • Interfaces responsivas",
+      },
+      {
+        name: "HTML5 & CSS3",
+        icon: Code2,
+        highlight: "Maquetación semántica • Accesibilidad • Rendimiento web",
       },
     ],
   },
@@ -56,53 +53,50 @@ export const skillCategories: SkillCategory[] = [
       "Lógica de servidor estructurada, modelado relacional e integración de APIs.",
     skills: [
       {
-        name: "PHP 8 (MVC) & Laravel",
+        name: "PHP 8 (POO & MVC)",
         icon: Server,
-        highlight: "Arquitectura orientada a objetos • Enrutamiento • PDO y seguridad",
+        highlight: "Arquitectura nativa • Enrutamiento • PDO seguro y sesiones",
       },
       {
-        name: "Python",
-        icon: TerminalSquare,
-        highlight: "Automatización de scripts • Procesamiento de datos • Tooling",
-      },
-      {
-        name: "MySQL, MariaDB & PostgreSQL",
+        name: "MySQL & MariaDB",
         icon: Database,
-        highlight: "Consultas optimizadas • Transacciones ACID • Integridad referencial",
+        highlight:
+          "Modelado Entidad-Relación (3NF) • Transacciones ACID • Consultas optimizadas",
       },
       {
-        name: "Modelado Entidad-Relación & REST APIs",
-        icon: Table2,
-        highlight: "Normalización de esquemas • Endpoints JSON • Integración de servicios",
+        name: "Arquitectura Web & APIs",
+        icon: TerminalSquare,
+        highlight:
+          "Endpoints JSON • Validación de datos • Generación PDF y ETL Excel",
       },
     ],
   },
   {
-    category: "DevOps & Herramientas",
+    category: "DevOps & Flujo de Ingeniería",
     icon: Boxes,
     description:
-      "Entornos reproducibles, control de versiones y flujos de desarrollo asistido.",
+      "Entornos reproducibles, control de versiones e integración continua.",
     skills: [
       {
-        name: "Docker, Git & GitHub",
+        name: "Docker",
+        icon: Boxes,
+        highlight: "Contenerización de entornos PHP/MySQL y despliegues reproducibles",
+      },
+      {
+        name: "Git & GitHub",
         icon: GitBranch,
-        highlight: "Contenerización • Control de versiones • Flujos colaborativos",
+        highlight: "Control de versiones • Flujos con ramas • CI con GitHub Actions",
       },
       {
-        name: "DBeaver, Laragon & XAMPP",
-        icon: Component,
-        highlight: "Gestión visual de bases de datos • Entornos locales PHP/SQL",
-      },
-      {
-        name: "VS Code",
+        name: "Entornos & Tooling",
         icon: Code2,
-        highlight: "Entorno de desarrollo optimizado • Debugging y extensiones",
+        highlight: "DBeaver • Laragon • VS Code • Despliegue en Vercel",
       },
       {
-        name: "Desarrollo asistido por IA (Claude Code, OpenRouter)",
+        name: "Desarrollo Asistido por IA",
         icon: Bot,
         highlight:
-          "Aceleración del ciclo de entrega, debugging estructurado y estándares de calidad de código.",
+          "Flujos con agentes y revisión técnica para acelerar entregas y calidad",
       },
     ],
   },
@@ -110,27 +104,25 @@ export const skillCategories: SkillCategory[] = [
     category: "Infraestructura & Soporte IT",
     icon: HardDrive,
     description:
-      "Administración autónoma de redes locales, sistemas operativos y equipamiento.",
+      "Administración autónoma de redes locales, sistemas y continuidad operativa.",
     skills: [
       {
-        name: "Redes LAN",
+        name: "Redes LAN & Routers",
         icon: Network,
-        highlight: "Configuración de red local • Conectividad • Diagnóstico de enlaces",
+        highlight:
+          "Segmentación local • Conectividad • Diagnóstico de enlaces y equipos",
       },
       {
-        name: "Administración de Sistemas Windows/Linux",
+        name: "Sistemas Windows & Linux",
         icon: Cpu,
-        highlight: "Gestión de entornos • Permisos, servicios y mantenimiento operativo",
+        highlight:
+          "Administración de entornos • Servicios locales • Permisos y mantenimiento",
       },
       {
-        name: "Mantenimiento y diagnóstico de hardware",
+        name: "Infraestructura & Soporte L2/L3",
         icon: Wrench,
-        highlight: "Detección de fallas • Reemplazo de componentes • Optimización",
-      },
-      {
-        name: "Configuración de periféricos",
-        icon: Printer,
-        highlight: "Instalación en red • Impresoras, escáneres y estaciones de trabajo",
+        highlight:
+          "Diagnóstico avanzado de hardware • Recuperación y continuidad operativa",
       },
     ],
   },

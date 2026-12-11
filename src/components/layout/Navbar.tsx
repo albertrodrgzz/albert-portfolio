@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { Download, Menu, X } from "lucide-react";
+import { Download, Menu, Search, X } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import { GithubIcon } from "@/components/icons/SocialIcons";
 import { profileData } from "@/data/profile";
@@ -25,6 +25,11 @@ export default function Navbar() {
 
   function toggleMobileMenu() {
     setIsOpen((prev) => !prev);
+  }
+
+  function openCommandPalette() {
+    setIsOpen(false);
+    window.dispatchEvent(new CustomEvent("open-command-palette"));
   }
 
   // Cierra el menú al hacer click/touch fuera o presionar Escape
@@ -92,6 +97,17 @@ export default function Navbar() {
             <div className="h-4 w-px bg-neutral-800" aria-hidden="true" />
 
             <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={openCommandPalette}
+                aria-label="Abrir paleta de comandos (Ctrl+K)"
+                className="inline-flex h-8 items-center gap-2 rounded border border-neutral-800 bg-neutral-900/70 px-2.5 font-mono text-xs text-neutral-400 transition-all hover:border-emerald-500/50 hover:bg-neutral-800 hover:text-emerald-400"
+              >
+                <Search className="h-3.5 w-3.5" />
+                <kbd className="rounded border border-neutral-700 bg-neutral-950 px-1.5 py-0.5 text-[10px] text-neutral-300">
+                  ⌘K
+                </kbd>
+              </button>
               <a
                 href={profileData.cvPath}
                 download
@@ -112,16 +128,27 @@ export default function Navbar() {
             </div>
           </div>
 
-          <button
-            type="button"
-            onClick={toggleMobileMenu}
-            aria-expanded={isOpen}
-            aria-controls="mobile-menu"
-            aria-label={isOpen ? "Cerrar menú" : "Abrir menú"}
-            className="flex h-9 w-9 items-center justify-center rounded border border-neutral-800 text-neutral-300 transition-colors hover:border-emerald-500/50 hover:text-emerald-400 md:hidden"
-          >
-            {isOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-          </button>
+          <div className="flex items-center gap-2 md:hidden">
+            <button
+              type="button"
+              onClick={openCommandPalette}
+              aria-label="Abrir paleta de comandos"
+              className="flex h-9 items-center gap-1.5 rounded border border-neutral-800 bg-neutral-900/70 px-2.5 font-mono text-xs text-neutral-300 transition-colors hover:border-emerald-500/50 hover:text-emerald-400"
+            >
+              <Search className="h-3.5 w-3.5" />
+              <span>⌘K</span>
+            </button>
+            <button
+              type="button"
+              onClick={toggleMobileMenu}
+              aria-expanded={isOpen}
+              aria-controls="mobile-menu"
+              aria-label={isOpen ? "Cerrar menú" : "Abrir menú"}
+              className="flex h-9 w-9 items-center justify-center rounded border border-neutral-800 text-neutral-300 transition-colors hover:border-emerald-500/50 hover:text-emerald-400"
+            >
+              {isOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            </button>
+          </div>
         </nav>
 
         <AnimatePresence>

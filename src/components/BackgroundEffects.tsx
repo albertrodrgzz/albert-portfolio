@@ -7,7 +7,10 @@ export default function BackgroundEffects() {
 
   useEffect(() => {
     const desktopQuery = window.matchMedia("(min-width: 768px)");
-    if (!desktopQuery.matches) return;
+    const reducedMotionQuery = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    );
+    if (!desktopQuery.matches || reducedMotionQuery.matches) return;
 
     function handleMouseMove(event: MouseEvent) {
       glowRef.current?.style.setProperty("--x", `${event.clientX}px`);
@@ -36,7 +39,7 @@ export default function BackgroundEffects() {
       <div className="absolute inset-0 hidden md:block">
         {/* Slowly rotating field of connection nodes */}
         <div
-          className="animate-spin-slow absolute inset-0 origin-center opacity-70"
+          className="animate-spin-slow motion-reduce:animate-none absolute inset-0 origin-center opacity-70"
           style={{
             backgroundImage:
               "radial-gradient(circle, rgba(38,38,38,0.9) 1px, transparent 1.5px)",
@@ -46,7 +49,7 @@ export default function BackgroundEffects() {
 
         {/* Secondary drifting layer for a parallax / connected-particle feel */}
         <div
-          className="animate-drift absolute inset-0 opacity-40"
+          className="animate-drift motion-reduce:animate-none absolute inset-0 opacity-40"
           style={{
             backgroundImage:
               "radial-gradient(circle, rgba(16,185,129,0.25) 1px, transparent 1.5px)",

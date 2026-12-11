@@ -5,7 +5,9 @@
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-v4-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)
 ![CI](https://img.shields.io/badge/GitHub_Actions-CI-2088FF?style=for-the-badge&logo=github-actions&logoColor=white)
 
-Portafolio profesional de **Albert Rodríguez** — Desarrollador Web Full-Stack & Especialista en Infraestructura IT. Construido con arquitectura modular, separación estricta entre datos, tipado y UI, y validación continua mediante GitHub Actions.
+Portafolio profesional de **Albert Rodríguez** — Desarrollador Web Full-Stack & Especialista en Infraestructura IT. Construido con arquitectura modular, separación estricta entre datos, tipado y UI, SEO técnico con datos estructurados y validación continua mediante GitHub Actions.
+
+🔗 **[Visitar Portafolio en Vivo](https://albert-portfolio-chi.vercel.app)**
 
 ---
 
@@ -14,7 +16,17 @@ Portafolio profesional de **Albert Rodríguez** — Desarrollador Web Full-Stack
 - **Framework:** Next.js 16 (App Router, Server & Client Components, Turbopack)
 - **Lenguaje:** TypeScript (`strict: true`)
 - **UI & Estilos:** React 19, Tailwind CSS v4, Framer Motion, Lucide React
+- **SEO Técnico:** Metadata API (`es_VE`), OpenGraph, Twitter Cards, `robots.ts`, `sitemap.ts` y Schema JSON-LD (`Person`)
 - **Calidad & CI:** ESLint (`eslint-config-next`), TypeScript Compiler (`tsc --noEmit`), GitHub Actions
+
+---
+
+## Proyectos Destacados (Grid 2x2 + Modal Interactivo)
+
+1. **Kredentia Platform (ISPEB):** Certificación institucional y validación QR con hash SHA-256, ingesta masiva `.xlsx` (ACID) y exportación PDF/X-4 CMYK (8 tarjetas por pliego A4).
+2. **SIGED — Expedientes Digitales (ISPEB):** Plataforma de control administrativo para ~50 usuarios de Telemática con búsqueda centralizada, logs de auditoría y reportes TCPDF.
+3. **Catálogo Web Overlock:** Catálogo comercial mobile-first en Next.js y TypeScript con conversión directa vía WhatsApp Click-to-Chat ([Demo en Vivo](https://overlock-store.pages.dev/)).
+4. **NetManager — Gestión de Redes y Routers (ISPEB):** Control centralizado de topología LAN, equipos de red, direccionamiento IP y diagnóstico operativo.
 
 ---
 
@@ -29,9 +41,9 @@ El proyecto separa de forma estricta los contratos de tipos, la capa de datos y 
 ├── public/
 │   ├── albert-rodriguez-fullstack.webp
 │   ├── cv_albert_rodriguez.pdf      # CV descargable desde Navbar y Hero
-│   └── projects/                    # Capturas de proyectos (*.webp)
+│   └── projects/                    # Capturas WebP optimizadas (kredentia, siged, overlock, netmanager)
 └── src/
-    ├── app/                         # App Router, layout global y estilos
+    ├── app/                         # App Router, layout global, JSON-LD, robots.ts y sitemap.ts
     ├── types/
     │   └── portfolio.ts             # Interfaces estrictas (Profile, ExperienceItem, EducationItem, SkillCategory, ProjectCaseStudy, etc.)
     ├── data/                        # Capa de datos tipada (sin lógica de UI)
@@ -48,15 +60,16 @@ El proyecto separa de forma estricta los contratos de tipos, la capa de datos y 
         │   └── Navbar.tsx
         ├── projects/                # Subcomponentes reutilizables de casos de estudio
         │   ├── ProjectCard.tsx
+        │   ├── ProjectModal.tsx
+        │   ├── ProjectGallery.tsx   # Carrusel con navegación por teclado, miniaturas y zoom
         │   ├── ProjectMetrics.tsx
-        │   ├── ProjectPipeline.tsx
-        │   └── ProjectDemoCredentials.tsx
+        │   └── ProjectPipeline.tsx
         ├── HeroSection.tsx
         ├── AboutSection.tsx
-        ├── ExperienceSection.tsx
+        ├── ExperienceSection.tsx    # Timeline laboral + Formación y Certificaciones
         ├── SkillsSection.tsx
         ├── ProjectsSection.tsx
-        ├── ServicesSection.tsx
+        ├── ServicesSection.tsx      # Áreas de Aporte / Especialidades
         └── ContactSection.tsx
 ```
 

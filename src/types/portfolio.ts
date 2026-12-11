@@ -77,7 +77,7 @@ export interface ExperienceItem {
   organization: string;
   period: string;
   location?: string;
-  summary: string;
+  summary?: string;
   highlights: string[];
 }
 

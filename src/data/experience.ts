@@ -7,12 +7,10 @@ export const experienceData: ExperienceItem[] = [
     organization: "ISPEB",
     period: "Jul 2024 - Actualidad",
     location: "Ciudad Bolívar, Venezuela",
-    summary:
-      "Desarrollo de Kredentia, SIGED, administración de infraestructura tecnológica interna y redes locales.",
     highlights: [
-      "Desarrollo e implementación en producción de Kredentia (certificación y validación QR) y SIGED.",
-      "Administración autónoma de infraestructura tecnológica interna, estaciones de trabajo y redes locales (LAN).",
-      "Soporte técnico operativo y optimización de flujos administrativos mediante automatización web.",
+      "Desarrollo e implementación de Kredentia (validación QR), SIGED (expedientes) y NetManager (gestión de redes LAN).",
+      "Administración autónoma de infraestructura tecnológica interna, estaciones de trabajo y conectividad LAN.",
+      "Soporte operativo y automatización de procesos administrativos y de certificación institucional.",
     ],
   },
   {
@@ -21,12 +19,10 @@ export const experienceData: ExperienceItem[] = [
     organization: "Servicios Independientes",
     period: "Ene 2024 - Actualidad",
     location: "Remoto / Presencial",
-    summary:
-      "Desarrollo web responsivo, automatización de flujos con IA, diagnóstico avanzado de hardware y redes.",
     highlights: [
-      "Construcción de aplicaciones y sitios web responsivos con enfoque en rendimiento y arquitectura limpia.",
-      "Automatización de flujos operativos apoyada en herramientas de IA para acelerar entregas y calidad de código.",
-      "Diagnóstico avanzado de hardware, configuración de periféricos y mantenimiento de redes.",
+      "Construcción de catálogos y aplicaciones web responsivas con enfoque en rendimiento y código mantenible.",
+      "Automatización de flujos de desarrollo con agentes de IA para acelerar entregas y revisión técnica.",
+      "Diagnóstico avanzado de hardware, recuperación de sistemas y configuración de redes.",
     ],
   },
   {
@@ -35,12 +31,10 @@ export const experienceData: ExperienceItem[] = [
     organization: "Flacash",
     period: "Ene 2024 - Ago 2024",
     location: "Modalidad Remota",
-    summary:
-      "Gestión de cartera de clientes, documentación técnica y resolución de incidencias bajo presión.",
     highlights: [
-      "Atención y seguimiento de cartera de clientes en entorno remoto de alta demanda.",
-      "Elaboración de documentación técnica clara y estructurada para procesos de soporte.",
-      "Resolución ágil de incidencias operativas bajo presión con enfoque en continuidad del servicio.",
+      "Gestión y seguimiento de cartera de clientes en entorno remoto de alta demanda.",
+      "Elaboración de documentación técnica estructurada para procesos de soporte.",
+      "Resolución ágil de incidencias operativas bajo presión garantizando continuidad del servicio.",
     ],
   },
 ];

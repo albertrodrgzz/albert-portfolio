@@ -56,9 +56,11 @@ export default function ExperienceSection() {
                     {exp.role}{" "}
                     <span className="text-emerald-400">| {exp.organization}</span>
                   </h3>
-                  <p className="mt-1 font-sans text-sm text-neutral-300">
-                    {exp.summary}
-                  </p>
+                  {exp.summary && (
+                    <p className="mt-1 font-sans text-sm text-neutral-300">
+                      {exp.summary}
+                    </p>
+                  )}
                 </div>
 
                 <div className="flex shrink-0 flex-col items-start gap-1 font-mono text-xs text-neutral-400 sm:items-end">

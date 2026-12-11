@@ -5,19 +5,19 @@ export const servicesData: ServiceItem[] = [
   {
     title: "Desarrollo Web Full-Stack",
     description:
-      "Construcción de interfaces modulares con Next.js y TypeScript, junto con aplicaciones web estructuradas bajo arquitectura MVC en PHP 8 (MVC) / Laravel.",
+      "Construcción de interfaces modernas con Next.js y TypeScript, junto con sistemas backend mantenibles en PHP 8 bajo arquitectura MVC.",
     icon: LayoutPanelLeft,
   },
   {
-    title: "Bases de Datos & APIs",
+    title: "Bases de Datos & Automatización",
     description:
-      "Modelado entidad-relación, normalización, consultas optimizadas en MySQL / PostgreSQL e integración de APIs REST para sistemas administrativos y de control.",
+      "Modelado relacional en MySQL/MariaDB, integridad transaccional ACID, reportes PDF automatizados e ingesta masiva de datos.",
     icon: Database,
   },
   {
-    title: "Infraestructura IT & Automatización",
+    title: "Infraestructura IT & Redes",
     description:
-      "Administración autónoma de redes LAN, entornos Windows/Linux, contenerización con Docker y automatización de flujos operativos e ingesta de datos.",
+      "Administración autónoma de redes LAN, routers, entornos Windows/Linux y contenerización con Docker para continuidad operativa.",
     icon: ServerCog,
   },
 ];

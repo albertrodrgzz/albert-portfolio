@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { motion, type Variants } from "framer-motion";
 import SectionHeading from "@/components/SectionHeading";
 import ProjectCard from "@/components/projects/ProjectCard";
@@ -23,6 +23,22 @@ const item: Variants = {
 export default function ProjectsSection() {
   const [selectedProject, setSelectedProject] =
     useState<ProjectCaseStudy | null>(null);
+
+  useEffect(() => {
+    function handleOpenProject(event: Event) {
+      const customEvent = event as CustomEvent<{ projectId?: string }>;
+      const projectId = customEvent.detail?.projectId;
+      if (!projectId) return;
+      const match = projectsData.find((p) => p.id === projectId);
+      if (match) {
+        setSelectedProject(match);
+      }
+    }
+
+    window.addEventListener("open-project-modal", handleOpenProject);
+    return () =>
+      window.removeEventListener("open-project-modal", handleOpenProject);
+  }, []);
 
   return (
     <section

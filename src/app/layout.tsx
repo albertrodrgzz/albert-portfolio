@@ -2,8 +2,12 @@ import type { Metadata } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
 import Navbar from "@/components/layout/Navbar";
 import BackgroundEffects from "@/components/BackgroundEffects";
+import CommandPalette from "@/components/CommandPalette";
 import ScanlineOverlay from "@/components/ScanlineOverlay";
+import { profileData } from "@/data/profile";
 import "./globals.css";
+
+const SITE_URL = "https://albert-portfolio-chi.vercel.app";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -18,7 +22,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://albert-portfolio-chi.vercel.app"),
+  metadataBase: new URL(SITE_URL),
   title: {
     default:
       "Albert Rodríguez | Desarrollador Web Full-Stack & Especialista en Infraestructura IT",
@@ -32,6 +36,8 @@ export const metadata: Metadata = {
     "Especialista en Infraestructura IT",
     "Kredentia",
     "SIGED",
+    "NetManager",
+    "Overlock",
     "Next.js",
     "TypeScript",
     "PHP MVC",
@@ -39,12 +45,12 @@ export const metadata: Metadata = {
     "Docker",
     "Venezuela",
   ],
-  authors: [{ name: "Albert Rodríguez", url: "https://albert-portfolio-chi.vercel.app" }],
+  authors: [{ name: "Albert Rodríguez", url: SITE_URL }],
   creator: "Albert Rodríguez",
   openGraph: {
     type: "website",
-    locale: "es_ES",
-    url: "https://albert-portfolio-chi.vercel.app",
+    locale: "es_VE",
+    url: SITE_URL,
     title:
       "Albert Rodríguez | Desarrollador Web Full-Stack & Especialista en Infraestructura IT",
     description:
@@ -53,8 +59,8 @@ export const metadata: Metadata = {
     images: [
       {
         url: "/albert-rodriguez-fullstack.webp",
-        width: 720,
-        height: 720,
+        width: 600,
+        height: 600,
         alt: "Albert Rodríguez - Desarrollador Web Full-Stack & Especialista en Infraestructura IT",
       },
     ],
@@ -73,6 +79,21 @@ export const metadata: Metadata = {
   },
 };
 
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: profileData.name,
+  jobTitle: profileData.role,
+  email: `mailto:${profileData.email}`,
+  url: SITE_URL,
+  sameAs: [profileData.github],
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Ciudad Bolívar",
+    addressCountry: "VE",
+  },
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -84,10 +105,15 @@ export default function RootLayout({
       className={`${inter.variable} ${jetbrainsMono.variable} dark h-full antialiased`}
     >
       <body className="relative flex min-h-full flex-col bg-neutral-950 font-sans text-neutral-200">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+        />
         <BackgroundEffects />
         <div className="relative z-10 flex flex-1 flex-col">
           <Navbar />
           {children}
+          <CommandPalette />
         </div>
         <ScanlineOverlay />
       </body>
