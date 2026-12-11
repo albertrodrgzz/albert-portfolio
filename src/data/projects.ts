@@ -113,13 +113,7 @@ export const projectsData: ProjectCaseStudy[] = [
           "Autenticación institucional con control de acceso por roles y registro de sesión.",
       },
       {
-        src: "/projects/siged/expedientes.webp",
-        alt: "Directorio de expedientes en SIGED",
-        caption:
-          "Directorio centralizado de expedientes con búsqueda rápida y filtros administrativos.",
-      },
-      {
-        src: "/projects/siged/perfil.webp",
+        src: "/projects/siged/funcionario.webp",
         alt: "Ficha del funcionario en SIGED",
         caption:
           "Ficha digital del funcionario con historial administrativo y documentos asociados.",
@@ -129,6 +123,12 @@ export const projectsData: ProjectCaseStudy[] = [
         alt: "Balance vacacional en SIGED",
         caption:
           "Módulo de balance vacacional y emisión de constancias institucionales en TCPDF.",
+      },
+      {
+        src: "/projects/siged/admin.webp",
+        alt: "Panel administrativo y auditoría en SIGED",
+        caption:
+          "Gestión administrativa, control de usuarios y logs de auditoría de acceso.",
       },
     ],
     metrics: [
