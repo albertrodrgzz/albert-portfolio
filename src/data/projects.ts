@@ -181,13 +181,37 @@ export const projectsData: ProjectCaseStudy[] = [
     status: "Proyecto Comercial",
     summary:
       "Catálogo mobile-first en Next.js y TypeScript con visualización ágil de stock, enrutamiento estricto y conversión directa vía WhatsApp Click-to-Chat.",
-    coverImage: "/projects/overlock/home.webp",
+    coverImage: "/projects/overlock/principal.webp",
     gallery: [
       {
-        src: "/projects/overlock/home.webp",
-        alt: "Vista principal del Catálogo Web Overlock",
+        src: "/projects/overlock/principal.webp",
+        alt: "Vista principal mobile-first del Catálogo Web Overlock",
         caption:
-          "Interfaz mobile-first optimizada para explorar stock y enviar pedidos por WhatsApp Click-to-Chat.",
+          "Pantalla principal mobile-first con exploración rápida de categorías y catálogo.",
+      },
+      {
+        src: "/projects/overlock/prenda.webp",
+        alt: "Detalle de prenda en Catálogo Web Overlock",
+        caption:
+          "Ficha de producto con selección de variantes, tallas y disponibilidad en tiempo real.",
+      },
+      {
+        src: "/projects/overlock/carrito.webp",
+        alt: "Carrito y pedido por WhatsApp Click-to-Chat en Overlock",
+        caption:
+          "Resumen de pedido optimizado para conversión directa vía WhatsApp Click-to-Chat.",
+      },
+      {
+        src: "/projects/overlock/productos.webp",
+        alt: "Gestión de productos en Catálogo Web Overlock",
+        caption:
+          "Listado administrativo de inventario y control ágil de stock.",
+      },
+      {
+        src: "/projects/overlock/admin.webp",
+        alt: "Panel de administración de Catálogo Web Overlock",
+        caption:
+          "Panel de control para administración de catálogo y pedidos.",
       },
     ],
     metrics: [
