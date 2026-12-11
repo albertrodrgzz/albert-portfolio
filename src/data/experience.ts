@@ -19,7 +19,7 @@ export const experienceData: ExperienceItem[] = [
     id: "freelance",
     role: "Desarrollador Web & Especialista en Soporte IT",
     organization: "Servicios Independientes",
-    period: "Freelance",
+    period: "Ene 2024 - Actualidad",
     location: "Remoto / Presencial",
     summary:
       "Desarrollo web responsivo, automatización de flujos con IA, diagnóstico avanzado de hardware y redes.",
@@ -33,8 +33,8 @@ export const experienceData: ExperienceItem[] = [
     id: "flacash",
     role: "Asesor de Soporte y Atención al Cliente",
     organization: "Flacash",
-    period: "Modalidad Remota - 1 año",
-    location: "Remoto",
+    period: "Ene 2024 - Ago 2024",
+    location: "Modalidad Remota",
     summary:
       "Gestión de cartera de clientes, documentación técnica y resolución de incidencias bajo presión.",
     highlights: [

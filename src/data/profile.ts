@@ -52,6 +52,6 @@ export const profileData: Profile = {
   bio: {
     comment: "// perfil profesional",
     summary:
-      "Técnico Superior Universitario en Informática (cursando Ingeniería en Informática) con perfil híbrido de alto impacto. Especializado en desarrollo de aplicaciones web Full-Stack, arquitectura de bases de datos relacionales y administración autónoma de infraestructura IT. Experiencia implementando sistemas institucionales en producción que optimizan flujos operativos reales y automatizan procesos de certificación y control administrativo.",
+      "Técnico Superior Universitario en Informática (cursando Ingeniería en Informática). Especializado en desarrollo web Full-Stack, diseño de bases de datos relacionales y administración autónoma de infraestructura IT. Experiencia implementando sistemas institucionales que optimizan procesos operativos, certificación y control administrativo.",
   },
 };

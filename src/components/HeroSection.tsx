@@ -92,7 +92,7 @@ export default function HeroSection() {
               <span className="font-medium text-emerald-400">
                 Desarrollador Web Full-Stack &amp; Especialista en Infraestructura IT.
               </span>{" "}
-              Construyo aplicaciones web escalables, bases de datos relacionales y sistemas operativos en producción.
+              Construyo aplicaciones web escalables, bases de datos relacionales y soluciones de infraestructura IT en producción.
             </motion.p>
 
             <motion.div variants={item} className="mt-2 flex flex-wrap items-center gap-3 sm:gap-4">

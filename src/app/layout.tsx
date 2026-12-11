@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     template: "%s | Albert Rodríguez",
   },
   description:
-    "Portafolio profesional de Albert Rodríguez. Desarrollador Web Full-Stack & Especialista en Infraestructura IT, enfocado en aplicaciones web escalables, bases de datos relacionales y sistemas operativos en producción.",
+    "Portafolio profesional de Albert Rodríguez. Desarrollador Web Full-Stack & Especialista en Infraestructura IT, enfocado en aplicaciones web escalables, bases de datos relacionales y soluciones de infraestructura IT en producción.",
   keywords: [
     "Albert Rodríguez",
     "Desarrollador Web Full-Stack",
@@ -48,7 +48,7 @@ export const metadata: Metadata = {
     title:
       "Albert Rodríguez | Desarrollador Web Full-Stack & Especialista en Infraestructura IT",
     description:
-      "Desarrollador Web Full-Stack & Especialista en Infraestructura IT. Aplicaciones web escalables, bases de datos relacionales y sistemas operativos en producción.",
+      "Desarrollador Web Full-Stack & Especialista en Infraestructura IT. Aplicaciones web escalables, bases de datos relacionales y soluciones de infraestructura IT en producción.",
     siteName: "Albert Rodríguez | Portafolio",
     images: [
       {
@@ -64,7 +64,7 @@ export const metadata: Metadata = {
     title:
       "Albert Rodríguez | Desarrollador Web Full-Stack & Especialista en Infraestructura IT",
     description:
-      "Desarrollador Web Full-Stack & Especialista en Infraestructura IT. Aplicaciones web escalables, bases de datos relacionales y sistemas operativos en producción.",
+      "Desarrollador Web Full-Stack & Especialista en Infraestructura IT. Aplicaciones web escalables, bases de datos relacionales y soluciones de infraestructura IT en producción.",
     images: ["/albert-rodriguez-fullstack.webp"],
   },
   robots: {

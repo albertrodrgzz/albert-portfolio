@@ -255,5 +255,102 @@ export const projectsData: ProjectCaseStudy[] = [
       "WhatsApp Click-to-Chat",
     ],
     repoUrl: "https://github.com/albertrodrgzz/catalogo_overlock",
+    demoUrl: "https://overlock-store.pages.dev/",
+  },
+  {
+    id: "netmanager",
+    title: "NetManager — Gestión de Redes y Routers",
+    subtitle:
+      "Control centralizado de topología LAN, equipos de red y direccionamiento IP",
+    category: "Infraestructura • ISPEB",
+    status: "Producción Interna",
+    summary:
+      "Aplicación web local desplegada como servicio para administrar routers, segmentos de red, inventario de puntos de acceso y diagnóstico operativo en la Dirección de Telemática.",
+    coverImage: "/projects/netmanager/dashboard.webp",
+    gallery: [
+      {
+        src: "/projects/netmanager/dashboard.webp",
+        alt: "Dashboard principal de NetManager",
+        caption:
+          "Vista general de topología LAN, estado de nodos y métricas de inventario de red.",
+      },
+      {
+        src: "/projects/netmanager/login.webp",
+        alt: "Inicio de sesión de NetManager",
+        caption:
+          "Acceso autenticado para administradores de red y personal de Telemática.",
+      },
+      {
+        src: "/projects/netmanager/listado.webp",
+        alt: "Listado de equipos y direccionamiento IP en NetManager",
+        caption:
+          "Inventario centralizado de equipos, direcciones IP asignadas y subredes.",
+      },
+      {
+        src: "/projects/netmanager/router.webp",
+        alt: "Detalle y gestión de router en NetManager",
+        caption:
+          "Ficha técnica de router con parámetros de enlace, puerta de enlace y estado.",
+      },
+      {
+        src: "/projects/netmanager/registro.webp",
+        alt: "Formulario de registro de nodos de red en NetManager",
+        caption:
+          "Registro de nuevos routers, puntos de acceso y asignación de direccionamiento IP.",
+      },
+      {
+        src: "/projects/netmanager/ubicaciones.webp",
+        alt: "Gestión de ubicaciones y segmentos LAN en NetManager",
+        caption:
+          "Mapeo de ubicaciones físicas, departamentos y segmentos de red institucionales.",
+      },
+      {
+        src: "/projects/netmanager/reporte.webp",
+        alt: "Módulo de reportes operativos en NetManager",
+        caption:
+          "Generación de reportes de infraestructura e inventario de equipos de red.",
+      },
+    ],
+    metrics: [
+      { label: "Entorno", value: "Red LAN ISPEB" },
+      { label: "Despliegue", value: "Servicio Windows" },
+      { label: "Control", value: "IP / Routers" },
+      { label: "Gestión", value: "Centralizada" },
+    ],
+    pipeline: [
+      {
+        step: "01",
+        title: "Registro de Nodos",
+        description:
+          "Alta de routers, switches y puntos de acceso con datos de hardware y ubicación.",
+      },
+      {
+        step: "02",
+        title: "Asignación IP y Subredes",
+        description:
+          "Control centralizado de direccionamiento IPv4 y segmentos LAN por departamento.",
+      },
+      {
+        step: "03",
+        title: "Diagnóstico Operativo",
+        description:
+          "Verificación rápida de enlaces, gateways y disponibilidad de equipos en la red.",
+      },
+      {
+        step: "04",
+        title: "Reporte de Infraestructura",
+        description:
+          "Emisión de listados e informes técnicos actualizados para la Dirección de Telemática.",
+      },
+    ],
+    stack: [
+      "PHP 8",
+      "MySQL",
+      "JavaScript",
+      "Bootstrap",
+      "Redes LAN",
+      "Laragon / Windows Services",
+    ],
+    repoUrl: "https://github.com/albertrodrgzz/netmanager.git",
   },
 ];
