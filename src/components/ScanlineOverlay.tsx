@@ -2,7 +2,7 @@ export default function ScanlineOverlay() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 z-50 hidden select-none md:block"
+      className="pointer-events-none fixed inset-0 z-[5] hidden select-none md:block"
       style={{ transform: "translateZ(0)" }}
     >
       {/* Líneas de escaneo CRT en CSS puro: sin blend-mode ni filtros procedurales */}
